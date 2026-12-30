@@ -64,7 +64,7 @@ struct PrimerView: View {
 
             Spacer()
 
-            Text(String(localized: "DataMirror never collects, stores, or transmits any of your data. Everything stays on your device."))
+            Text(String(localized: "Most readings and inferences stay on your device. The network dashboard uses ipapi.co to look up your public IP and approximate network location. Apple geocoding may use coordinates for address inferences. No ads or analytics are included in this version."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

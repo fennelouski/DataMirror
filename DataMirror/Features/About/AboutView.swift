@@ -5,7 +5,7 @@ struct AboutView: View {
     let store: StoreOf<AboutFeature>
 
     private let principles: [(String, String)] = [
-        ("lock.shield.fill", String(localized: "All data stays on your device. Nothing is sent anywhere.")),
+        ("lock.shield.fill", String(localized: "Most readings and inference calculations are local. The app identifies external services and explains what they receive.")),
         ("eye.slash.fill", String(localized: "No analytics, no tracking, no advertising of any kind.")),
         ("hand.raised.fill", String(localized: "Permissions are never requested automatically — only when you tap.")),
         ("info.circle.fill", String(localized: "This app is purely informational. It cannot block or change what other apps do.")),
@@ -41,6 +41,16 @@ struct AboutView: View {
                         Label(text, systemImage: symbol)
                             .font(.subheadline)
                     }
+                }
+
+                Section(String(localized: "External Services")) {
+                    Label(String(localized: "ipapi.co receives your public IP address when the network dashboard looks up your approximate network location, provider and time zone."), systemImage: "network")
+                        .font(.subheadline)
+                    Label(String(localized: "Apple geocoding may receive coordinates when a permitted location inference resolves an address or postal code."), systemImage: "map")
+                        .font(.subheadline)
+                    Text(String(localized: "Contact records, photo libraries and raw sensor readings are not uploaded to either service by DataMirror."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section(String(localized: "What We Cannot Do")) {

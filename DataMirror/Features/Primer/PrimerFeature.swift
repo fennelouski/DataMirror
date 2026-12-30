@@ -15,10 +15,8 @@ struct PrimerFeature {
         Reduce { _, action in
             switch action {
             case .getStartedTapped:
-                let setHasSeenPrimer = userDefaults.setBool
-                return .run { _ in
-                    setHasSeenPrimer(true, "hasSeenPrimer")
-                }
+                userDefaults.setBool(true, "hasSeenPrimer")
+                return .none
             }
         }
     }

@@ -11,7 +11,11 @@ struct AppView: View {
             sidebarContent
                 .navigationTitle("DataMirror")
         } detail: {
-            detailContent
+            if store.hasSeenPrimer {
+                detailContent
+            } else {
+                Color.clear
+            }
         }
         .navigationSplitViewStyle(.balanced)
         .tint(Color.accentColor)

@@ -770,6 +770,8 @@ private final class LiveSensorClient: @unchecked Sendable {
     // MARK: - IP Geolocation
     
     nonisolated private func fetchIPGeo() async {
+        // Explain the external lookup before the first request.
+        guard UserDefaultsClient.liveValue.boolForKey("hasSeenPrimer") else { return }
         guard _ipGeoCache
             .withLock(
                 {

@@ -1,6 +1,13 @@
 # DataMirror
 
-DataMirror is an iOS privacy education app that shows you exactly what sensor data your iPhone exposes and what each permission unlocks for apps and advertisers. Everything stays on-device — no analytics, no tracking, no data leaves your phone.
+DataMirror is an iOS privacy education app that shows you exactly what sensor data your iPhone exposes and what each permission unlocks for apps and advertisers. Most sensor readings, permission information, history and inference calculations are processed on-device. To demonstrate network exposure, DataMirror calls ipapi.co to obtain your public IP address, approximate region, ISP and time zone; the service necessarily receives the IP address used for the request. Apple’s geocoding service may receive coordinates when you choose inference features that resolve an address or postal code. This release does not include advertising or analytics.
+
+## External services and privacy
+
+- **ipapi.co:** the dashboard requests public IP and approximate network location after the introductory screen, and refreshes the lookup when network connectivity changes. It does not upload contacts, photos or raw device sensor streams to this service.
+- **Apple geocoding:** permitted location-based address and postal code inferences can request Apple geocoding. The inference calculations run locally, but geocoding may require a network request.
+- **Local storage:** permission score history and widget state are stored locally. Inferences are possibilities, not verified facts.
+- **Future analytics and advertising:** disclose the specific data, recipients, purposes, retention and available choices when these are implemented. Do not imply that a service is local when it makes a network request.
 
 ## Architecture
 

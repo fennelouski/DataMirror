@@ -87,7 +87,7 @@ struct InferredView: View {
                 Text(String(localized: "What Can Be Inferred"))
                     .font(.headline)
             }
-            Text(String(localized: "Based on your current permissions, DataMirror can infer \(store.meaningfulInferenceCount) facts about you with medium or higher confidence."))
+            Text(String(localized: "Based on your current permissions, DataMirror can infer \(store.meaningfulInferenceCount) possible inferences about you with medium or higher confidence."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -101,7 +101,7 @@ struct InferredView: View {
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(String(localized: "DataMirror computes these inferences entirely on your device. Nothing leaves your phone."))
+                        Text(String(localized: "DataMirror computes inferences on your device. Address and postal code lookups may send coordinates to Apple’s geocoding service."))
                         Text(String(localized: "Confidence levels reflect how certain the inference is based on available signals — not whether it is definitively true about you."))
                     }
                 }
