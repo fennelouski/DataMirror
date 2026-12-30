@@ -113,7 +113,7 @@ nonisolated struct ColumnFlow: Layout {
         for count in fewest...most {
             column = (width - spacing * CGFloat(count - 1)) / CGFloat(count)
             heights = subviews.map { $0.sizeThatFits(ProposedViewSize(width: column, height: nil)).height }
-            columns = Self.balance(heights, into: count, spacing: spacing)
+            columns = Self.layoutColumns(heights, into: count, spacing: spacing, heightLimit: bounds.height)
             let tallest = columns.map { Self.height(of: $0, heights, spacing) }.max() ?? 0
             if tallest <= bounds.height { break }
             // ponytail: if even the most columns overflow, the bottom is cut off.
@@ -135,6 +135,37 @@ nonisolated struct ColumnFlow: Layout {
                 y += heights[member] + spacing
             }
         }
+    }
+
+    /// Prefer the balanced layout when it fits. Otherwise, use the available
+    /// height to find a fitting partition before giving up on this column count.
+    static func layoutColumns(
+        _ heights: [CGFloat], into count: Int, spacing: CGFloat, heightLimit: CGFloat
+    ) -> [[Int]] {
+        let balanced = balance(heights, into: count, spacing: spacing)
+        if balanced.allSatisfy({ height(of: $0, heights, spacing) <= heightLimit }) {
+            return balanced
+        }
+
+        // Taking the longest prefix that fits uses the fewest columns while
+        // preserving reading order. Stop if fitting needs too many columns.
+        var fitted: [[Int]] = [[]]
+        var filled: CGFloat = 0
+        for (index, itemHeight) in heights.enumerated() {
+            guard itemHeight <= heightLimit else { return balanced }
+            if !fitted[fitted.count - 1].isEmpty {
+                if filled + spacing + itemHeight > heightLimit {
+                    guard fitted.count < count else { return balanced }
+                    fitted.append([])
+                    filled = 0
+                } else {
+                    filled += spacing
+                }
+            }
+            fitted[fitted.count - 1].append(index)
+            filled += itemHeight
+        }
+        return fitted
     }
 
     /// Splits `heights` into at most `count` columns of similar height, keeping
